@@ -67,6 +67,7 @@ function App() {
           parsedCSV.data.splice(0, 1);
           setCSVData((parsedCSV.data as Array<Array<string>>))
         } else {
+          alert("An error occured when parsing the csv file")
           console.log("An error occured when parsing the csv file")
         }
       }
@@ -76,11 +77,13 @@ function App() {
 
   useEffect(() => {
     const columnValues = csvData.map(row => row[Number(selectedHeader)]);
+    if (columnValues.length == 0) return;
+    let numbersFound = false;
 
     let currentDigits = digitsDefault;
     for (let i = 0; i < columnValues.length - 1; i++) {
       if (isNaN(Number(columnValues[i]))) {
-        console.log("Non number value encountered");
+        console.log("Non-number value encountered");
         continue;
       }
 
@@ -88,7 +91,12 @@ function App() {
       const digitRecord = currentDigits.find((element) => element.digit == firstDigit);
       if (digitRecord != null && digitRecord != undefined) {
         digitRecord.numberOfOccurences++;
+        numbersFound = true;
       }
+    }
+    if (!numbersFound) {
+      alert("No number values encountered");
+      console.log("No number values encountered");
     }
 
     setDigitCount(currentDigits);
