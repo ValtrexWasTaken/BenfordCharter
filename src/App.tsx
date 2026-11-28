@@ -23,7 +23,7 @@ const BarChartElemet = ({ bars }: ChartBars) => {
       <YAxis dataKey="numberOfOccurences" width="auto" />
       <Tooltip />
       <Legend />
-      <Bar dataKey="numberOfOccurences" fill="#1580eb" radius={[10, 10, 0, 0]} />
+      <Bar dataKey="numberOfOccurences" name={"Number of occurences"} fill="#1580eb" radius={[10, 10, 0, 0]} />
     </BarChart>
   );
 };
@@ -58,6 +58,11 @@ function App() {
   }
 
   useEffect(() => {
+    setCSVHeaders([]);
+    setCSVData([]);
+    setSelectedHeader("");
+    setDigitCount(digitsDefault);
+
     const readFile = async () => {
       if (csvFile != null && csvFile != undefined) {
         const fileDataString = await csvFile.text();
@@ -95,8 +100,8 @@ function App() {
       }
     }
     if (!numbersFound) {
-      alert("No number values encountered");
-      console.log("No number values encountered");
+      alert("No number values located");
+      console.log("No number values located");
     }
 
     setDigitCount(currentDigits);
@@ -106,8 +111,8 @@ function App() {
     <div className='w-screen h-screen flex flex-col items-center bg-stone-200 py-5'>
       {/* heading */}
       <div className='max-w-275 2xl:w-5/8 xl:w-6/8 w-7/8 flex flex-col items-center rounded-md p-5 my-5 bg-stone-100'>
-        <h1 className='text-6xl font-semibold tracking-wide text-center my-2 text-gray-800'>
-          Benford's law
+        <h1 className='text-6xl font-semibold tracking-wide text-center my-2 text-gray-800 hover:underline'>
+          <a href='https://en.wikipedia.org/wiki/Benford%27s_law'>Benford's law</a>
         </h1>
         <p className='text-lg sm:text-xl lg:text-2xl font-normal tracking-wide text-center my-2 text-gray-500'>
           Check whether your CSV obeys this law
@@ -127,7 +132,8 @@ function App() {
               <div className="w-1/2 h-full flex flex-col px-2">
                 <p className="font-normal text-gray-500">Select a column</p>
                 <select className="h-8 w-full rounded-md border border-gray-500 bg-gray-50 text-sm shadow-sm disabled:opacity-90"
-                  name="csvColumnInput" onChange={(e) => setSelectedHeader(e.target.value)}>
+                  name="csvColumnInput" value={selectedHeader} onChange={(e) => setSelectedHeader(e.target.value)}>
+                  <option value="" disabled>Select the number column</option>
                   {
                     csvHeaders.map((s) => <option value={csvHeaders.indexOf(s)} key={csvHeaders.indexOf(s)}>{s}</option>)
                   }
